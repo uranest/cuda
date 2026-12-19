@@ -2,4 +2,21 @@ use "@/core"
 
 @if has("cuda"):
     use "./cuda/bindings"
+    use "./cuda/device"
+@else:
+    struct Cuda:
+        title String
+
+        pub fn open() Promise<Cuda>:
+            return Promise::fail("cuda: library not found")
+
+        fn name() String:
+            return self.title
+
+        fn take_device() i32:
+            return 0
+
+    operator = (left &Cuda, right &Cuda):
+        left.title = right.title
 @end
+

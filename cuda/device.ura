@@ -1,0 +1,36 @@
+struct Cuda:
+    device i32
+    title String
+
+    pub fn open() Promise<Cuda>:
+        started i32 = Cu::cuInit(0)
+        failed bool = started != Cu::CU_SUCCESS
+        if failed:
+            return Promise::fail("cuda: can't init")
+
+        count i32 = 0
+        Cu::cuDeviceGetCount(&count)
+        empty bool = count < 1
+        if empty:
+            return Promise::fail("cuda: no device")
+
+        device i32 = 0
+        Cu::cuDeviceGet(&device, 0)
+
+        name Array<i8>
+        name.resize(256)
+        Cu::cuDeviceGetName(name.data, name.len(), device)
+        title String = name.data
+        return Promise::ok({device: device, title: title})
+
+    fn name() String:
+        return self.title
+
+    fn take_device() i32:
+        device i32 = self.device
+        self.device = 0
+        return device
+
+operator = (left &Cuda, right &Cuda):
+    left.device = right.device
+    left.title = right.title
