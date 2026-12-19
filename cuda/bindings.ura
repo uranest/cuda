@@ -1,0 +1,9 @@
+link "cuda"
+
+mod Cu:
+    CU_SUCCESS i32 = 0
+
+    proto cuInit(flags u32) i32
+    proto cuDeviceGetCount(count &i32) i32
+    proto cuDeviceGet(device &i32, index i32) i32
+    proto cuDeviceGetName(name i8[], size i32, device i32) i32
