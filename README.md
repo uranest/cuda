@@ -25,9 +25,9 @@ The machine needs the CUDA driver library.
 ## Files
 
 ```
-cuda.ura
-cuda/bindings.ura
-cuda/device.ura
+_.ura
+bindings/_.ura
+device/_.ura
 ```
 
 If the library is missing, `Cuda::open` fails with a clear reason.

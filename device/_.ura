@@ -26,11 +26,6 @@ struct Cuda:
     fn name() String:
         return self.title
 
-    fn take_device() i32:
-        device i32 = self.device
-        self.device = 0
-        return device
-
 operator = (left &Cuda, right &Cuda):
     left.device = right.device
     left.title = right.title

@@ -1,8 +1,8 @@
 use "@/core"
 
 @if has("cuda"):
-    use "./cuda/bindings"
-    use "./cuda/device"
+    use "./bindings"
+    use "./device"
 @else:
     struct Cuda:
         title String
@@ -12,9 +12,6 @@ use "@/core"
 
         fn name() String:
             return self.title
-
-        fn take_device() i32:
-            return 0
 
     operator = (left &Cuda, right &Cuda):
         left.title = right.title
