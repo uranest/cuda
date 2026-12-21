@@ -20,7 +20,7 @@ struct Cuda:
         name Array<i8>
         name.resize(256)
         Cu::cuDeviceGetName(name.data, name.len(), device)
-        title String = String::create(name.data)
+        title String = String::new(name.data)
         return Promise::ok({device: device, title: title})
 
     fn name() String:
