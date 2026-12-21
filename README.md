@@ -46,6 +46,13 @@ device/_.ura
 
 If the library is missing, `Cuda::open` fails with a clear reason.
 
+## Native library
+
+```
+make          # copy libcuda if it is present, any OS and arch
+make check
+```
+
 ## Used by
 
 This library stays in [uranest](https://github.com/uranest). These apps use it:

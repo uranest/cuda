@@ -4,6 +4,7 @@ use "@/core"
     use "./bindings"
     use "./device"
 @else:
+    io::err("cuda: library not found\n")
     struct Cuda:
         title String
 
