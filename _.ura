@@ -4,17 +4,5 @@ use "@/core"
     use "./bindings"
     use "./device"
 @else:
-    io::err("cuda: library not found\n")
-    struct Cuda:
-        title String
-
-        pub fn open() Promise<Cuda>:
-            return Promise::fail("cuda: library not found")
-
-        fn name() String:
-            return self.title
-
-    operator = (left &Cuda, right &Cuda):
-        left.title = right.title
+    use "./missing"
 @end
-
